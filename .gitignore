@@ -36,3 +36,6 @@ venv/
 !results/
 !results/*.csv
 !results/*.json
+
+# Vendor clone (optional; the package reimplements the encoder)
+external/

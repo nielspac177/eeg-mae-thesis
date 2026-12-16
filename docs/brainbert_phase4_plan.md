@@ -1,7 +1,38 @@
-# Phase 4 (later) — BrainBERT for epileptiform / harmful-brain-activity detection
+# Phase 4 — BrainBERT for epileptiform / harmful-brain-activity detection
 
-> Parked roadmap. This is **not** being executed now — the current work is the
-> spectrogram-MAE thesis experiments (Phases 1–3). Captured here so the plan is not lost.
+> **Paper 2.** Implemented in `eeg_mae` (`brainbert.py`, `raw_eeg.py`, `superlet.py`).
+> Do not start a GPU extract while the MAE lever queue is on MPS.
+> Aim: frozen BrainBERT features first, then fine-tune, scored with **per-class KL** on
+> epileptiform patterns (LPD, GPD, LRDA, GRDA) — not a chase of Sony's 0.27.
+>
+> Repo: <https://github.com/czlwang/BrainBERT> · Paper: Wang et al., *BrainBERT:
+> Self-supervised representation learning for intracranial recordings* (ICLR 2023).
+>
+> We **reimplement** the encoder (same `MaskedTFModel` names so released weights load)
+> instead of importing their Hydra stack. Fairseq is not a dependency.
+
+## Commands
+
+```bash
+# 1. Weights: download the Superlet checkpoint from the BrainBERT README into
+#    ~/.cache/eeg_mae/brainbert/pretrained.pt  (or set EEG_MAE_BRAINBERT_CKPT)
+
+# 2. Frozen embeddings (STFT is the fast 40-bin front-end; Superlet is the paper one)
+eeg-mae-brainbert-extract --frontend stft
+eeg-mae-brainbert --mode embeddings --channel-pool mean
+
+# 3. Channel-aggregation ablation
+eeg-mae-brainbert --mode embeddings --channel-pool attn
+eeg-mae-brainbert --mode embeddings --channel-pool region
+
+# 4. Fine-tune (needs spectrograms, not the embedding cache)
+eeg-mae-brainbert --mode finetune --frontend stft --llrd 0.8
+```
+
+> **Paper 2 / Phase 4.** Parked while the spectrogram-MAE paper (Phases 1–3) is written.
+> Aim: frozen BrainBERT features first, then fine-tune, scored with **per-class KL** on
+> epileptiform patterns (LPD, GPD, LRDA, GRDA) — not a chase of Sony's 0.27.
+> Captured here so the plan is not lost.
 >
 > Repo: <https://github.com/czlwang/BrainBERT> · Paper: Wang et al., *BrainBERT:
 > Self-supervised representation learning for intracranial recordings* (ICLR 2023).

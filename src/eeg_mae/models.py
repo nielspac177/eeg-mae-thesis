@@ -16,7 +16,7 @@ from __future__ import annotations
 import torch
 import torch.nn as nn
 
-from .constants import PATCH_F, PATCH_T, SPEC_C, SPEC_F, SPEC_T
+from .constants import DELTA_N_BINS, LATERALITY_DIM, PATCH_F, PATCH_T, SPEC_C, SPEC_F, SPEC_T
 
 
 # --------------------------------------------------------------------------- #
@@ -220,13 +220,27 @@ class SpecMAE(nn.Module):
 POOLINGS = ("cls", "mean", "attn", "concat")
 
 
-def feature_dim(pooling: str, enc_dim: int) -> int:
+def feature_dim(pooling: str, enc_dim: int, laterality: bool = False) -> int:
     """Dimension of the pooled feature the head consumes, per pooling mode."""
     if pooling in ("cls", "mean", "attn"):
-        return enc_dim
-    if pooling == "concat":  # [CLS ; mean] concatenated
-        return 2 * enc_dim
-    raise ValueError(f"unknown pooling={pooling!r}; use one of {POOLINGS}")
+        d = enc_dim
+    elif pooling == "concat":  # [CLS ; mean] concatenated
+        d = 2 * enc_dim
+    else:
+        raise ValueError(f"unknown pooling={pooling!r}; use one of {POOLINGS}")
+    if laterality:
+        d += LATERALITY_DIM
+    return d
+
+
+def laterality_features(x: torch.Tensor) -> torch.Tensor:
+    """``(B, 4, F, T) -> (B, 2)``: LL−RL and LP−RP mean log-power in the delta band.
+
+    After per-region z-score this is *relative* delta energy, not raw µV. Sign is
+    preserved: a left-dominant window has positive LL−RL.
+    """
+    delta = x[:, :, :DELTA_N_BINS, :].mean(dim=(2, 3))
+    return torch.stack([delta[:, 0] - delta[:, 1], delta[:, 2] - delta[:, 3]], dim=-1)
 
 
 class AttentivePool(nn.Module):
@@ -266,7 +280,14 @@ class MAEClassifier(nn.Module):
     (experiment 5); any learned-pool parameters still train.
     """
 
-    def __init__(self, encoder: SpecMAE, head: nn.Module, pooling: str = "cls", freeze_encoder: bool = False):
+    def __init__(
+        self,
+        encoder: SpecMAE,
+        head: nn.Module,
+        pooling: str = "cls",
+        freeze_encoder: bool = False,
+        laterality: bool = False,
+    ):
         super().__init__()
         if pooling not in POOLINGS:
             raise ValueError(f"unknown pooling={pooling!r}; use one of {POOLINGS}")
@@ -274,6 +295,7 @@ class MAEClassifier(nn.Module):
         self.head = head
         self.pooling = pooling
         self.freeze_encoder = freeze_encoder
+        self.laterality = laterality
         self.attn_pool = AttentivePool(encoder.enc_dim) if pooling == "attn" else None
         if freeze_encoder:
             for p in self.encoder.parameters():
@@ -295,7 +317,10 @@ class MAEClassifier(nn.Module):
                 z = self.encoder.forward_tokens(x)
         else:
             z = self.encoder.forward_tokens(x)
-        return self.head(self._pool(z))
+        feat = self._pool(z)
+        if self.laterality:
+            feat = torch.cat([feat, laterality_features(x)], dim=-1)
+        return self.head(feat)
 
     def _head_params(self):
         params = list(self.head.parameters())
@@ -303,12 +328,35 @@ class MAEClassifier(nn.Module):
             params += list(self.attn_pool.parameters())
         return params
 
-    def param_groups(self, encoder_lr: float, head_lr: float):
+    def param_groups(self, encoder_lr: float, head_lr: float, llrd: float = 1.0):
         """Discriminative-LR parameter groups (experiment 5): low LR encoder, higher LR head.
 
-        Any learned-pool parameters (attentive pooling) ride with the head group.
+        ``llrd < 1`` applies layer-wise decay: earlier encoder blocks get a smaller LR
+        (``encoder_lr * llrd**(depth-1-i)``). Learned-pool parameters ride with the head.
         """
-        return [
-            {"params": self.encoder.parameters(), "lr": encoder_lr},
-            {"params": self._head_params(), "lr": head_lr},
+        if llrd >= 0.999:
+            return [
+                {"params": self.encoder.parameters(), "lr": encoder_lr},
+                {"params": self._head_params(), "lr": head_lr},
+            ]
+        n = len(self.encoder.enc_blocks)
+        groups = [
+            {
+                "params": list(self.encoder.patch_embed.parameters()) + [self.encoder.cls_token],
+                "lr": encoder_lr * (llrd ** n),
+            }
         ]
+        assigned = {id(self.encoder.cls_token)}
+        assigned.update(id(p) for p in self.encoder.patch_embed.parameters())
+        for i, blk in enumerate(self.encoder.enc_blocks):
+            params = list(blk.parameters())
+            assigned.update(id(p) for p in params)
+            groups.append({"params": params, "lr": encoder_lr * (llrd ** (n - 1 - i))})
+        norm_params = list(self.encoder.enc_norm.parameters())
+        assigned.update(id(p) for p in norm_params)
+        groups.append({"params": norm_params, "lr": encoder_lr})
+        rest = [p for p in self.encoder.parameters() if id(p) not in assigned]
+        if rest:
+            groups.append({"params": rest, "lr": encoder_lr * (llrd ** n)})
+        groups.append({"params": self._head_params(), "lr": head_lr})
+        return groups

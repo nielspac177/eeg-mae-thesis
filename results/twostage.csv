@@ -8,3 +8,14 @@ twostage_cnn_efficientnet_b0_v3-8,efficientnet_b0,3,8,0.6438
 twostage_mae_mean_v3-8,mae_mean,3,8,0.6564
 twostage_mae_d384_mean_v3-8,mae_mean,3,8,0.6786
 twostage_mae_attn_v3-8,mae_attn,3,8,0.6881
+twostage_mae_attn_v3-8,mae_attn,3,8,0.6881
+twostage_mae_concat_v3-8,mae_concat,3,8,0.6836
+twostage_mae_d384_attn_v3-8,mae_attn,3,8,0.6805
+twostage_mae_d384_concat_v3-8,mae_concat,3,8,0.6765
+twostage_mae_mean_nomixs2_v3-8,mae_mean,3,8,0.7643
+twostage_mae_mean_cw_nomixs2_v3-8,mae_mean,3,8,0.7543
+twostage_mae_mean_lat_nomixs2_v3-8,mae_mean,3,8,0.7493
+twostage_mae_mean_elr3e6_nomixs2_v3-8,mae_mean,3,8,0.7522
+twostage_mae_mean_elr3e5_nomixs2_v3-8,mae_mean,3,8,0.7771
+twostage_mae_mean_ep12_nomixs2_v3-8,mae_mean,3,8,0.7547
+twostage_mae_mean_llrd08_nomixs2_v3-8,mae_mean,3,8,0.7401

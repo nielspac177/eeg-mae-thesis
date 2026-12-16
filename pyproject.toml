@@ -36,6 +36,12 @@ eeg-mae-push = "eeg_mae.cli.best_kl_push:main"
 eeg-mae-tta-push = "eeg_mae.cli.tta_push:main"
 eeg-mae-twostage = "eeg_mae.cli.twostage_push:main"
 eeg-mae-ensemble-votes = "eeg_mae.cli.ensemble_votes:main"
+eeg-mae-class-report = "eeg_mae.cli.class_report:main"
+eeg-mae-lrda-audit = "eeg_mae.cli.lrda_audit:main"
+eeg-mae-paper-stats = "eeg_mae.cli.paper_stats:main"
+eeg-mae-tta-twostage = "eeg_mae.cli.tta_twostage:main"
+eeg-mae-brainbert-extract = "eeg_mae.cli.extract_brainbert:main"
+eeg-mae-brainbert = "eeg_mae.cli.brainbert_push:main"
 
 [build-system]
 requires = ["hatchling"]

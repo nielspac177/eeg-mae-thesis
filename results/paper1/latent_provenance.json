@@ -1,0 +1,19 @@
+{
+  "source": "/Users/nielspacheco/Desktop/Classes/LSE Inteligencia Artificial/Harmful_brain_activity_Proyecto_Final/eeg_mae/results/exp7_latent_embedding.npz",
+  "sha256": "0accd9641346e6264a7f932e63bcc5d190784b59cfad0c9b2b3df4dc8d99d76e",
+  "n": 9550,
+  "n_patients": 1924,
+  "pooling": "cls",
+  "encoder": "Shared pretrained d256_h8 ep90, before supervised two-stage fine-tuning",
+  "cohort": "max vote fraction >=0.66, first qualifying row per spectrogram; not >=8-vote OOF",
+  "hard_counts": {
+    "Seizure": 1971,
+    "LPD": 985,
+    "GPD": 792,
+    "LRDA": 486,
+    "GRDA": 1126,
+    "Other": 4190
+  },
+  "alpha": "Exact maximum expert vote fraction",
+  "projection": "Existing UMAP coordinates; not refitted"
+}

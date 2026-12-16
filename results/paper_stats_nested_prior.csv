@@ -1,0 +1,11 @@
+row_type,fold,s_lrda,s_other,n_fit_windows,n_test_windows,overall_kl,lrda_kl,note
+fold,0,1.25,0.6,31956.0,7990,0.6701515458223438,0.5547052889973305,scales fitted on the other 4 folds
+fold,1,1.0,0.6,31957.0,7989,0.6492410142729402,0.6398185553272941,scales fitted on the other 4 folds
+fold,2,1.25,0.6,31957.0,7989,0.6355874867558604,0.6635530643248655,scales fitted on the other 4 folds
+fold,3,1.0,0.5,31957.0,7989,0.6243831250842742,0.7415995581186472,scales fitted on the other 4 folds
+fold,4,1.0,0.5,31957.0,7989,0.570189570743233,0.72769659545612,scales fitted on the other 4 folds
+summary,nested,,,,39946,0.6299105485357304,0.6654746124448515,mean of the 5 held-out folds
+reference,unscaled_champion,1.0,1.0,,39946,0.6563721425433477,0.7878629224011872,MAE OOF as cached
+reference,lrda_x1.5,1.5,1.0,,39946,0.6502240194238731,0.6487382883312894,eval-tuned/optimistic: scale chosen on the evaluation windows
+reference,other_x0.5,1.0,0.5,,39946,0.6246347306553085,0.6900378554185521,eval-tuned/optimistic: scale chosen on the evaluation windows
+reference,eval_tuned_joint,1.25,0.6,,39946,0.6245833660982342,0.6359855884658427,"eval-tuned/optimistic: (s_lrda, s_other) fitted on the full eval set"

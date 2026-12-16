@@ -1,0 +1,43 @@
+{
+  "grid": {
+    "5": [
+      0.25,
+      0.35,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "3": [
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0
+    ]
+  },
+  "method": "Fit two probability multipliers by window-mean KL on four OOF folds; apply to fifth",
+  "caveat": "Calibrator-only cross-fitting. Other-fold encoders trained on outer-fold patients; not fully nested generalization",
+  "interval_scope": "Fixed corrected OOF predictions; calibrator selection not rerun in bootstrap",
+  "lrda_mean_before": [
+    0.034428052604198456,
+    0.1547815501689911,
+    0.031186625361442566,
+    0.20730139315128326,
+    0.13089105486869812,
+    0.44141095876693726
+  ],
+  "lrda_mean_after": [
+    0.04173056026892946,
+    0.19019825323999726,
+    0.03904846359110033,
+    0.2607705670479489,
+    0.16695025052627846,
+    0.3013019053257453
+  ],
+  "lrda_recall_before": 0.14735152487961475,
+  "lrda_recall_after": 0.36757624398073835
+}

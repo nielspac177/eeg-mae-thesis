@@ -8,4 +8,8 @@ fine-tuned MAE mean-pool (push),0.909
 EfficientNet-B0 (push),0.895
 2-model ensemble (MAE+CNN),0.789
 4-model ensemble (2 MAE + 2 CNN),0.760
-Kaggle top zone (target),0.30
+two-stage MAE d256 mean (>=8-vote),0.656
+two-stage EfficientNet-B0 (>=8-vote),0.644
+MAE-only ensemble weighted,0.596
+7-model MAE+CNN ensemble,0.541
+Kaggle top zone (Sony ~0.27),0.272

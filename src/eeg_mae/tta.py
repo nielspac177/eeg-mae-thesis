@@ -83,6 +83,61 @@ def tta_oof(
     return oof
 
 
+def tta_twostage(
+    name: str,
+    model_factory: Callable[[], torch.nn.Module],
+    eval_meta,
+    soft_labels: np.ndarray,
+    *,
+    load_fn=None,
+    device: str | torch.device = "cpu",
+    n_passes: int = 6,
+    n_splits: int = 5,
+    batch_size: int = 32,
+    seed: int = 42,
+) -> np.ndarray:
+    """TTA a two-stage run using ``runs/twostage/<name>/fold{{k}}/s2`` checkpoints."""
+    cache_path = paths.RESULTS_DIR / "oof" / f"{name}_tta.npz"
+    if cache_path.exists():
+        return np.load(cache_path)["oof"]
+
+    runs_dir = paths.RUNS_DIR / "twostage" / name
+    hard = soft_labels.argmax(axis=1)
+    groups = eval_meta["patient_id"].to_numpy()
+    gkf = GroupKFold(n_splits=n_splits)
+    mild = SpecAugment(n_time=1, n_freq=1, max_time=15, max_freq=10)
+
+    oof = np.full_like(soft_labels, np.nan, dtype=np.float32)
+    for fold, (_, va) in enumerate(gkf.split(soft_labels, hard, groups)):
+        ckpt = runs_dir / f"fold{fold}" / "s2" / CKPT_NAME
+        if not ckpt.exists():
+            raise FileNotFoundError(f"missing fold checkpoint for TTA: {ckpt}")
+        model = model_factory().to(device)
+        model.load_state_dict(torch.load(ckpt, map_location=device, weights_only=False)["model"])
+        model.eval()
+
+        va_df = eval_meta.iloc[va].reset_index(drop=True)
+        loader = DataLoader(
+            SpecDataset(va_df, load_fn=load_fn, with_label=False),
+            batch_size=batch_size, shuffle=False,
+        )
+        preds = []
+        with torch.no_grad():
+            for x in loader:
+                x = x.to(device)
+                p = F.softmax(model(x), dim=-1)
+                for _ in range(n_passes - 1):
+                    p = p + F.softmax(model(mild(x)), dim=-1)
+                preds.append((p / n_passes).cpu().numpy())
+        oof[va] = np.concatenate(preds)
+        del model
+
+    kl = kl_divergence(soft_labels, oof)
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(cache_path, oof=oof, kl_overall=kl)
+    return oof
+
+
 # Model-factory registry: maps an OOF name to a builder for its architecture so the
 # saved checkpoint can be reloaded for TTA. Encoder/head shapes must match training.
 def build_factories(device):

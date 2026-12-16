@@ -54,3 +54,23 @@
 - Next: build an MAE-HEAVY ensemble (mean+attn × d256+d384) for the thesis-hero narrative, and
   try Dirichlet-weighted member search. Pursue deeper single-model fine-tune levers (encoder-LR
   sweep, LLRD, epochs_s2) which we have NOT yet tried.
+
+### Run 4: d256_attn — kl=0.6881 (done)
+- Timestamp: 2026-07-02 15:34
+- Result: kl=0.6881
+
+### Run 5: d256_concat — kl=0.6836 (done)
+- Timestamp: 2026-07-02 16:34
+- Result: kl=0.6836
+
+### Run 6: d384_attn — kl=0.6805 (done)
+- Timestamp: 2026-07-02 20:37
+- Result: kl=0.6805
+
+### Run 7: d384_concat — kl=0.6765 (done)
+- Timestamp: 2026-07-03 01:03
+- Result: kl=0.6765
+
+### Run 8: ensemble_mae — kl=0.5959 (done)
+- Timestamp: 2026-07-03 01:03
+- Result: kl=0.5959

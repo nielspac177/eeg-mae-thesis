@@ -58,6 +58,9 @@ TRAIN_CSV = DATA_ROOT / "train.csv"
 TRAIN_SPECTROGRAMS = DATA_ROOT / "train_spectrograms"
 TRAIN_EEGS = DATA_ROOT / "train_eegs"
 
+# Optional Wang et al. 2023 checkpoint (Google Drive weights from the BrainBERT README).
+BRAINBERT_CKPT = _env_path("EEG_MAE_BRAINBERT_CKPT", LOCAL_BASE / "brainbert" / "pretrained.pt")
+
 
 def ensure_dirs() -> None:
     """Create the writable output directories if they do not yet exist."""

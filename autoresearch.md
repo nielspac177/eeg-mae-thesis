@@ -53,5 +53,7 @@ Robust findings going in:
 - more pretrain epochs improve recon but barely move downstream KL (recon has plateaued).
 - two-stage full-data: single MAE-mean **0.656** (>=8-vote eval); 6-model ensemble **0.544**.
 
-New levers this session (untested -> queued): attentive pooling, concat pooling, a stronger
-d384 encoder (ep150), and an MAE-heavy ensemble. See `autoresearch.ideas.md`.
+Pooling queue is **done** (attn/concat/d384 all worse than d256 mean 0.656; MAE ensemble 0.596;
+7-model 0.541). Do not re-run pooling. Next scientific analysis is
+`eeg-mae-class-report` (per-class / epileptiform KL). Optional later GPU: BrainBERT frozen
+features (paper 2), not more MAE width.

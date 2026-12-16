@@ -1,0 +1,11 @@
+a,b,metric,diff,ci_lo,ci_hi
+twostage_mae_mean_v3-8,twostage_cnn_efficientnet_b0_v3-8,overall,-0.012570282834985513,-0.05254750682576498,0.028983391670306644
+twostage_mae_mean_v3-8,twostage_cnn_efficientnet_b0_v3-8,Seizure,-0.10307556517938987,-0.20852713400363193,0.00892573321886724
+twostage_mae_mean_v3-8,twostage_cnn_efficientnet_b0_v3-8,LPD,0.005918085003343676,-0.091751537972763,0.12434536369071239
+twostage_mae_mean_v3-8,twostage_cnn_efficientnet_b0_v3-8,GPD,-0.06983705842046306,-0.1540104393390291,0.011656381204828963
+twostage_mae_mean_v3-8,twostage_cnn_efficientnet_b0_v3-8,LRDA,0.18028670115903966,0.04286649614462465,0.3233072692683953
+twostage_mae_mean_v3-8,twostage_cnn_efficientnet_b0_v3-8,GRDA,-0.06687359480932953,-0.164019693708617,0.005696681499994025
+twostage_mae_mean_v3-8,twostage_cnn_efficientnet_b0_v3-8,Other,-0.053247317354548185,-0.07343756044408097,-0.03130547714892511
+twostage_mae_mean_v3-8,twostage_cnn_efficientnet_b0_v3-8,family_Seizure,-0.10307556517938987,-0.20852713400363193,0.00892573321886724
+twostage_mae_mean_v3-8,twostage_cnn_efficientnet_b0_v3-8,family_Epileptiform,0.003552629663030049,-0.05029216098236494,0.060885059981731826
+twostage_mae_mean_v3-8,twostage_cnn_efficientnet_b0_v3-8,family_Other,-0.053247317354548185,-0.07343756044408097,-0.03130547714892511

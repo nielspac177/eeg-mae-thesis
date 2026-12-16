@@ -1,0 +1,30 @@
+{
+  "full": {
+    "n_patients": 128,
+    "mean_a": 0.8403973489700942,
+    "mean_b": 0.9671708281440596,
+    "mean_diff": 0.12677347917396542,
+    "median_diff": 0.0008565779351477343,
+    "diff_lo": 0.0405638441246652,
+    "diff_hi": 0.21514006203317396,
+    "frac_a_better": 0.5,
+    "wilcoxon_stat": 3256.0,
+    "wilcoxon_p": 0.038102843282931426
+  },
+  "drop_top": {
+    "n_patients": 127,
+    "mean_a": 0.8413141612726124,
+    "mean_b": 0.9663540113865412,
+    "mean_diff": 0.12503985011392876,
+    "median_diff": -0.002512402773733824,
+    "diff_lo": 0.03818474506792602,
+    "diff_hi": 0.21386155513882968,
+    "frac_a_better": 0.49606299212598426,
+    "wilcoxon_stat": 3237.0,
+    "wilcoxon_p": 0.04660046673023531
+  },
+  "top_patient": 56885,
+  "top_lrda_windows": 625,
+  "top_lrda_share": 0.10032102728731943,
+  "difference_direction": "CNN minus MAE; positive favors MAE"
+}

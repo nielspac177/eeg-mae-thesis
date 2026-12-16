@@ -1,0 +1,34 @@
+{
+  "label_source": "/Users/nielspacheco/.cache/eeg_mae/train.csv",
+  "label_sha256": "e13cc8c7a040c6db5adfb850ee0c2e605365f7e1b7e34ee231c52717886a7886",
+  "caches": {
+    "MAE": {
+      "path": "/Users/nielspacheco/Desktop/Classes/LSE Inteligencia Artificial/Harmful_brain_activity_Proyecto_Final/eeg_mae/results/oof/twostage_mae_mean_v3-8.npz",
+      "sha256": "4ca383e4f54e85d0d82c7dfbf49c1eec661b16dc283d6941f15e493b92cb458a",
+      "fold_kl": [
+        0.6929104219075777,
+        0.7063804903793074,
+        0.6520467604851105,
+        0.6434337952418231,
+        0.5870846711293358
+      ]
+    },
+    "CNN": {
+      "path": "/Users/nielspacheco/Desktop/Classes/LSE Inteligencia Artificial/Harmful_brain_activity_Proyecto_Final/eeg_mae/results/oof/twostage_cnn_efficientnet_b0_v3-8.npz",
+      "sha256": "24c774870b2bd036cb79780393d8c62ea15cd8681ad5818bd15fd1b7d3bcb685",
+      "fold_kl": [
+        0.7605415689323071,
+        0.6742064398932807,
+        0.5569517392115239,
+        0.6211069013497091,
+        0.6061880365990729
+      ]
+    }
+  },
+  "n_windows": 39946,
+  "n_patients": 1063,
+  "n_eegs": 5939,
+  "seed": 20260919,
+  "alignment": "Legacy positional caches: vote_subset(train.csv,8) order; all fold KLs verified at 1e-7",
+  "scope": "Supervised patient-held-out OOF; shared in-domain SSL pretraining is transductive"
+}

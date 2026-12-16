@@ -2,3 +2,8 @@
 {"run":1,"commit":"63b32c8","metric":0.6564,"metrics":{},"status":"keep","description":"baseline d256 mean (cached)","timestamp":1782768561,"segment":0}
 {"run":2,"commit":"7e38902","metric":0.6881,"metrics":{},"status":"keep","description":"d256_attn","timestamp":1782825167,"segment":0}
 {"run":3,"commit":"7e38902","metric":0.6786,"metrics":{},"status":"keep","description":"d384_mean (stronger ep150 encoder; squeeze run)","timestamp":1782832315,"segment":0}
+{"run":4,"commit":"95c4b3c","metric":0.6881,"metrics":{},"status":"keep","description":"d256_attn","timestamp":1783020895,"segment":0}
+{"run":5,"commit":"95c4b3c","metric":0.6836,"metrics":{},"status":"keep","description":"d256_concat","timestamp":1783024499,"segment":0}
+{"run":6,"commit":"95c4b3c","metric":0.6805,"metrics":{},"status":"keep","description":"d384_attn","timestamp":1783039043,"segment":0}
+{"run":7,"commit":"95c4b3c","metric":0.6765,"metrics":{},"status":"keep","description":"d384_concat","timestamp":1783055033,"segment":0}
+{"run":8,"commit":"95c4b3c","metric":0.5959,"metrics":{},"status":"keep","description":"ensemble_mae","timestamp":1783055036,"segment":0}

@@ -109,6 +109,10 @@ class ResumableTrainer:
                 self._validate(make_val_loader) if make_val_loader is not None else float("nan")
             )
             self._save_checkpoint(next_epoch=epoch + 1)
+            print(
+                f"epoch {epoch + 1}/{num_epochs} train_loss={self.history['train_loss'][-1]:.4f}",
+                flush=True,
+            )
         return self.history
 
     @torch.no_grad()

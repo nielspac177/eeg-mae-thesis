@@ -75,9 +75,16 @@ eeg-mae-figures
 | 5 | Frozen vs fine-tune, discriminative LR | `configs/exp5_finetune.yaml` |
 | 6 | CLS token vs mean pooling | `configs/exp6_pooling.yaml` |
 | 7 | Latent map (t-SNE / UMAP) | `configs/exp7_latent.yaml` |
+| 8 | Per-class / epileptiform KL (Table 2) | `eeg-mae-class-report --with-ensembles` |
 
 Each logs both the **MAE reconstruction loss** and the **classification KL**. The champion of
-(3 × 4) gates experiments 5–7.
+(3 × 4) gates experiments 5–7. Experiment 8 is the paper's class-wise table (MAE, EfficientNet,
+MAE-only ensemble, 7-model ensemble). `eeg-mae-lrda-audit` is the LRDA follow-up.
+
+```bash
+eeg-mae-class-report --oof twostage_mae_mean_v3-8,twostage_cnn_efficientnet_b0_v3-8 --with-ensembles
+eeg-mae-lrda-audit --oof twostage_mae_mean_v3-8,twostage_cnn_efficientnet_b0_v3-8 --with-ensembles
+```
 
 ## Development
 
@@ -86,5 +93,14 @@ Each logs both the **MAE reconstruction loss** and the **classification KL**. Th
 ~/venvs/hms/bin/python -m ruff check src tests
 ```
 
-See `docs/adr/` for architecture decisions and `docs/brainbert_phase4_plan.md` for the parked
-BrainBERT roadmap.
+See `docs/adr/` for architecture decisions and `docs/brainbert_phase4_plan.md` for
+BrainBERT (paper 2): frozen Superlet/STFT features on 18-channel banana EEG, scored with
+the same per-class KL.
+
+```bash
+# After the MAE GPU queue is free, and after placing Wang et al. 2023 weights at
+# $EEG_MAE_BRAINBERT_CKPT (or ~/.cache/eeg_mae/brainbert/pretrained.pt):
+eeg-mae-brainbert-extract --frontend stft --checkpoint ~/.cache/eeg_mae/brainbert/pretrained.pt
+eeg-mae-brainbert --mode embeddings --frontend stft --channel-pool mean
+eeg-mae-brainbert --mode finetune --frontend stft --checkpoint ~/.cache/eeg_mae/brainbert/pretrained.pt
+```

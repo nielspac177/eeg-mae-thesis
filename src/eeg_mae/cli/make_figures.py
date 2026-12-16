@@ -70,13 +70,69 @@ def _progression_figure() -> None:
     set_style()
     fig, ax = plt.subplots(figsize=(8, 4.5))
     ax.plot(range(len(df)), df[ycol], "o-", color="#0072B2")
-    ax.axhline(0.30, ls="--", color="#009E73", label="Kaggle top zone (~0.30)")
+    ax.axhline(0.272, ls="--", color="#009E73", label="Sony 1st place (~0.27)")
     ax.set_xticks(range(len(df)))
     ax.set_xticklabels(df[xcol], rotation=35, ha="right", fontsize=8)
     ax.set_ylabel("OOF KL divergence")
     ax.set_title("KL progression across stages")
     ax.legend()
     out = paths.FIGURES_DIR / "kl_progression.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print(f"  {out}")
+
+
+def _family_figure_from_csv(results_dir: Path) -> None:
+    src = results_dir / "class_report.csv"
+    if not src.exists():
+        return
+    df = pd.read_csv(src)
+    if "family_Epileptiform" not in df.columns or "model" not in df.columns:
+        return
+    from ..constants import FAMILY_NAMES
+
+    names = df["model"].astype(str).tolist()
+    width = 0.25
+    set_style()
+    fig, ax = plt.subplots(figsize=(max(6.5, 1.6 * len(df)), 4.2))
+    colors = {"Seizure": "#0072B2", "Epileptiform": "#E69F00", "Other": "#999999"}
+    import numpy as np
+
+    xs = np.arange(len(names))
+    for i, fam in enumerate(FAMILY_NAMES):
+        ax.bar(xs + (i - 1) * width, df[f"family_{fam}"], width, label=fam, color=colors[fam])
+    ax.set_xticks(xs)
+    ax.set_xticklabels(names, rotation=25, ha="right", fontsize=8)
+    ax.set_ylabel("OOF KL (lower is better)")
+    ax.set_title("Seizure vs epileptiform vs other")
+    ax.legend()
+    out = paths.FIGURES_DIR / "class_kl_families.png"
+    fig.savefig(out)
+    plt.close(fig)
+    print(f"  {out}")
+
+    from ..constants import CLASSES_6
+    from ..viz import OKABE_ITO
+
+    n_models = len(df)
+    x = np.arange(len(CLASSES_6))
+    width = 0.8 / n_models
+    fig, ax = plt.subplots(figsize=(8.2, 4.4))
+    for i, (_, row) in enumerate(df.iterrows()):
+        vals = [row[c] for c in CLASSES_6]
+        ax.bar(
+            x + (i - (n_models - 1) / 2) * width,
+            vals,
+            width,
+            label=str(row["model"]),
+            color=OKABE_ITO[i % len(OKABE_ITO)],
+        )
+    ax.set_xticks(x)
+    ax.set_xticklabels(CLASSES_6)
+    ax.set_ylabel("OOF KL (lower is better)")
+    ax.set_title("Per-class KL on ≥8-vote OOF")
+    ax.legend(fontsize=8)
+    out = paths.FIGURES_DIR / "class_kl_per_class.png"
     fig.savefig(out)
     plt.close(fig)
     print(f"  {out}")
@@ -96,6 +152,7 @@ def main(argv: list[str] | None = None) -> None:
             continue
         _study_figure(csv_path)
     _progression_figure()
+    _family_figure_from_csv(results_dir)
     print("done.")
 
 

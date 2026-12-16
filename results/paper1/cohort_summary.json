@@ -1,0 +1,24 @@
+{
+  "n_ties": 2085,
+  "hard_counts": {
+    "Seizure": 596,
+    "LPD": 7440,
+    "GPD": 10077,
+    "LRDA": 6230,
+    "GRDA": 5383,
+    "Other": 10220
+  },
+  "patients_by_class": {
+    "Seizure": 126,
+    "LPD": 195,
+    "GPD": 189,
+    "LRDA": 128,
+    "GRDA": 207,
+    "Other": 848
+  },
+  "rpp_family_kl": {
+    "MAE": 0.7372737005493611,
+    "CNN": 0.7408263302123912
+  },
+  "n_boot": 10000
+}
